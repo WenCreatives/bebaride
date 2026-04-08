@@ -1,0 +1,76 @@
+# Security Rules for DriveNow Application
+
+# Prevent access to sensitive files
+<Files ~ "\.(env|log|ini|sql|md)$">
+    Order allow,deny
+    Deny from all
+</Files>
+
+# Protect config directory files
+<Files "config/*">
+    Order allow,deny
+    Deny from all
+</Files>
+
+# Prevent PHP execution in uploads directory
+<FilesMatch "\.(php|php3|phtml|pht)$">
+    <If "%{REQUEST_URI} =~ m#^/[^/]+/uploads/#">
+        Order allow,deny
+        Deny from all
+    </If>
+</FilesMatch>
+
+# Prevent directory browsing
+Options -Indexes
+
+# Hide server information
+ServerTokens Prod
+ServerSignature Off
+
+# Security Headers
+<IfModule mod_headers.c>
+    Header always set X-Content-Type-Options nosniff
+    Header always set X-Frame-Options DENY
+    Header always set X-XSS-Protection "1; mode=block"
+    Header always set Strict-Transport-Security "max-age=31536000; includeSubDomains"
+    Header always set Referrer-Policy "strict-origin-when-cross-origin"
+    Header always set Content-Security-Policy "default-src 'self' 'unsafe-inline' 'unsafe-eval' https: data: blob:; img-src 'self' data: https: blob:; font-src 'self' https: data:;"
+</IfModule>
+
+# Prevent access to sensitive directories
+RedirectMatch 403 ^/[^/]+/config/.*$
+RedirectMatch 403 ^/[^/]+/includes/.*\.php$
+
+# Custom Error Pages
+ErrorDocument 403 /DriveNow/views/errors/403.php
+ErrorDocument 404 /DriveNow/views/errors/404.php
+ErrorDocument 500 /DriveNow/views/errors/500.php
+
+# Enable URL Rewriting (if needed)
+RewriteEngine On
+
+# Redirect HTTP to HTTPS (uncomment if using HTTPS)
+# RewriteCond %{HTTPS} off
+# RewriteRule ^(.*)$ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+# Block suspicious requests
+RewriteCond %{QUERY_STRING} (<|%3C).*script.*(>|%3E) [NC,OR]
+RewriteCond %{QUERY_STRING} GLOBALS(=|[|%[0-9A-Z]{0,2}) [OR]
+RewriteCond %{QUERY_STRING} _REQUEST(=|[|%[0-9A-Z]{0,2}) [OR]
+RewriteCond %{QUERY_STRING} ^.*(\[|\]|\(|\)|<|>|ê|"|;|\?|\*|=$).* [NC,OR]
+RewriteCond %{QUERY_STRING} ^.*(&#x22;|&#x27;|&#x3C;|&#x3E;|&#x5C;|&#x7B;|&#x7C;).* [NC,OR]
+RewriteCond %{QUERY_STRING} ^.*(%24&x).* [NC,OR]
+RewriteCond %{QUERY_STRING} ^.*(%0|%A|%B|%C|%D|%E|%F|127\.0).* [NC,OR]
+RewriteCond %{QUERY_STRING} ^.*(globals|encode|localhost|loopback).* [NC,OR]
+RewriteCond %{QUERY_STRING} ^.*(request|select|insert|union|declare).* [NC]
+RewriteRule ^(.*)$ - [F,L]
+
+# Rate limiting (basic)
+<IfModule mod_evasive24.c>
+    DOSHashTableSize    2048
+    DOSPageCount        2
+    DOSPageInterval     1
+    DOSSiteCount        50
+    DOSSiteInterval     1
+    DOSBlockingPeriod   86400
+</IfModule> 

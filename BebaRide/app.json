@@ -1,0 +1,48 @@
+{
+  "expo": {
+    "name": "Bebaride",
+    "slug": "bebaride",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/logo.png",
+    "userInterfaceStyle": "dark",
+    "newArchEnabled": true,
+    "splash": {
+      "image": "./assets/logo.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#0A0E1A"
+    },
+    "ios": {
+      "supportsTablet": false,
+      "bundleIdentifier": "com.bebaride.app",
+      "infoPlist": {
+        "NSLocationWhenInUseUsageDescription": "Bebaride needs your location to find nearby rides and set your pickup point.",
+        "NSLocationAlwaysUsageDescription": "Bebaride uses your location to track your ride."
+      }
+    },
+    "android": {
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/logo.png",
+        "backgroundColor": "#0A0E1A"
+      },
+      "package": "com.bebaride.app",
+      "permissions": [
+        "ACCESS_COARSE_LOCATION",
+        "ACCESS_FINE_LOCATION"
+      ],
+      "edgeToEdgeEnabled": true
+    },
+    "web": {
+      "favicon": "./assets/logo.png"
+    },
+    "plugins": [
+      [
+        "expo-location",
+        {
+          "locationAlwaysAndWhenInUsePermission": "Bebaride needs your location to provide accurate ride booking."
+        }
+      ],
+      "expo-font"
+    ]
+  }
+}

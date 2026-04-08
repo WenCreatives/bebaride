@@ -1,0 +1,43 @@
+{
+  "expo": {
+    "name": "Bebaride Driver",
+    "slug": "bebaride-driver",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "dark",
+    "newArchEnabled": true,
+    "splash": {
+      "image": "./assets/icon.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#0A0E1A"
+    },
+    "ios": {
+      "supportsTablet": false,
+      "bundleIdentifier": "com.bebaride.driver",
+      "infoPlist": {
+        "NSLocationWhenInUseUsageDescription": "Bebaride Driver needs your location to show passengers your position.",
+        "NSLocationAlwaysUsageDescription": "Bebaride Driver tracks your location while you are on a trip."
+      }
+    },
+    "android": {
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/adaptive-icon.png",
+        "backgroundColor": "#0A0E1A"
+      },
+      "package": "com.bebaride.driver",
+      "permissions": [
+        "ACCESS_COARSE_LOCATION",
+        "ACCESS_FINE_LOCATION"
+      ]
+    },
+    "plugins": [
+      [
+        "expo-location",
+        {
+          "locationAlwaysAndWhenInUsePermission": "Bebaride Driver needs your location to track your rides."
+        }
+      ]
+    ]
+  }
+}

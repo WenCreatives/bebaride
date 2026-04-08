@@ -1,0 +1,59 @@
+[06-Sep-2025 19:58:29 UTC] Vehicle form error: SQLSTATE[23000]: Integrity constraint violation: 1452 Cannot add or update a child row: a foreign key constraint fails (`pzxgvzjs_DriveNoww`.`vehicles`, CONSTRAINT `vehicles_ibfk_1` FOREIGN KEY (`location_id`) REFERENCES `locations` (`id`))
+[06-Sep-2025 20:02:14 UTC] Vehicle form error: SQLSTATE[23000]: Integrity constraint violation: 1452 Cannot add or update a child row: a foreign key constraint fails (`pzxgvzjs_DriveNoww`.`vehicles`, CONSTRAINT `vehicles_ibfk_1` FOREIGN KEY (`location_id`) REFERENCES `locations` (`id`))
+[06-Sep-2025 20:04:33 UTC] Vehicle form error: SQLSTATE[23000]: Integrity constraint violation: 1452 Cannot add or update a child row: a foreign key constraint fails (`pzxgvzjs_DriveNoww`.`vehicles`, CONSTRAINT `vehicles_ibfk_1` FOREIGN KEY (`location_id`) REFERENCES `locations` (`id`))
+[06-Sep-2025 20:11:19 UTC] Vehicle form error: SQLSTATE[23000]: Integrity constraint violation: 1452 Cannot add or update a child row: a foreign key constraint fails (`pzxgvzjs_DriveNoww`.`vehicles`, CONSTRAINT `vehicles_ibfk_1` FOREIGN KEY (`location_id`) REFERENCES `locations` (`id`))
+[06-Sep-2025 20:13:01 UTC] Vehicle form error: SQLSTATE[23000]: Integrity constraint violation: 1452 Cannot add or update a child row: a foreign key constraint fails (`pzxgvzjs_DriveNoww`.`vehicles`, CONSTRAINT `vehicles_ibfk_1` FOREIGN KEY (`location_id`) REFERENCES `locations` (`id`))
+[06-Sep-2025 20:15:05 UTC] Vehicle form error: SQLSTATE[23000]: Integrity constraint violation: 1452 Cannot add or update a child row: a foreign key constraint fails (`pzxgvzjs_DriveNoww`.`vehicles`, CONSTRAINT `vehicles_ibfk_1` FOREIGN KEY (`location_id`) REFERENCES `locations` (`id`))
+[06-Sep-2025 20:17:05 UTC] Vehicle form error: SQLSTATE[23000]: Integrity constraint violation: 1452 Cannot add or update a child row: a foreign key constraint fails (`pzxgvzjs_DriveNoww`.`vehicles`, CONSTRAINT `vehicles_ibfk_1` FOREIGN KEY (`location_id`) REFERENCES `locations` (`id`))
+[06-Sep-2025 20:19:25 UTC] Vehicle form error: SQLSTATE[23000]: Integrity constraint violation: 1452 Cannot add or update a child row: a foreign key constraint fails (`pzxgvzjs_DriveNoww`.`vehicles`, CONSTRAINT `vehicles_ibfk_1` FOREIGN KEY (`location_id`) REFERENCES `locations` (`id`))
+[08-Sep-2025 08:33:20 UTC] Vehicle form error: SQLSTATE[23000]: Integrity constraint violation: 1452 Cannot add or update a child row: a foreign key constraint fails (`pzxgvzjs_DriveNoww`.`vehicles`, CONSTRAINT `vehicles_ibfk_1` FOREIGN KEY (`location_id`) REFERENCES `locations` (`id`))
+[08-Sep-2025 08:35:37 UTC] Vehicle form error: SQLSTATE[23000]: Integrity constraint violation: 1452 Cannot add or update a child row: a foreign key constraint fails (`pzxgvzjs_DriveNoww`.`vehicles`, CONSTRAINT `vehicles_ibfk_1` FOREIGN KEY (`location_id`) REFERENCES `locations` (`id`))
+[08-Sep-2025 08:39:26 UTC] Vehicle form error: SQLSTATE[23000]: Integrity constraint violation: 1452 Cannot add or update a child row: a foreign key constraint fails (`pzxgvzjs_DriveNoww`.`vehicles`, CONSTRAINT `vehicles_ibfk_1` FOREIGN KEY (`location_id`) REFERENCES `locations` (`id`))
+[08-Sep-2025 08:40:08 UTC] Vehicle form error: SQLSTATE[23000]: Integrity constraint violation: 1452 Cannot add or update a child row: a foreign key constraint fails (`pzxgvzjs_DriveNoww`.`vehicles`, CONSTRAINT `vehicles_ibfk_1` FOREIGN KEY (`location_id`) REFERENCES `locations` (`id`))
+[08-Sep-2025 08:45:09 UTC] Vehicle form error: SQLSTATE[23000]: Integrity constraint violation: 1452 Cannot add or update a child row: a foreign key constraint fails (`pzxgvzjs_DriveNoww`.`vehicles`, CONSTRAINT `vehicles_ibfk_1` FOREIGN KEY (`location_id`) REFERENCES `locations` (`id`))
+[08-Sep-2025 11:39:55 UTC] INSTANT email sent successfully to: booking@drivenow.co.ke, Subject: Payment Instructions - Booking #33
+[08-Sep-2025 11:39:55 UTC] Email sent successfully after redirect for booking #33
+[08-Sep-2025 11:39:57 UTC] INSTANT email sent successfully to: booking@drivenow.co.ke, Subject: Payment Instructions - Booking #33
+[08-Sep-2025 11:39:57 UTC] Email sent successfully after redirect for booking #33
+[08-Sep-2025 11:41:14 UTC] INSTANT email sent successfully to: booking@drivenow.co.ke, Subject: Booking Completed - DriveNow
+[08-Sep-2025 11:41:14 UTC] Email sent successfully after redirect for booking #33
+[22-Sep-2025 16:28:28 UTC] INSTANT email sent successfully to: calebmwangi60@gmail.com, Subject: Payment Instructions - Booking #35
+[22-Sep-2025 16:28:28 UTC] Email sent successfully after redirect for booking #35
+[22-Sep-2025 16:28:48 UTC] INSTANT email sent successfully to: calebmwangi60@gmail.com, Subject: Payment Instructions - Booking #35
+[22-Sep-2025 16:28:48 UTC] Email sent successfully after redirect for booking #35
+[07-Oct-2025 00:55:59 UTC] INSTANT email sent successfully to: okwerironald@gmail.com, Subject: Payment Instructions - Booking #34
+[07-Oct-2025 00:55:59 UTC] Email sent successfully after redirect for booking #34
+[09-Oct-2025 07:54:45 UTC] INSTANT email sent successfully to: anelka392013@gmail.com, Subject: Payment Instructions - Booking #37
+[11-Oct-2025 09:15:21 UTC] INSTANT email sent successfully to: cyprian.msangi25@gmail.com, Subject: Payment Instructions - Booking #38
+[13-Oct-2025 09:59:34 UTC] INSTANT email sent successfully to: info@test.nnjorganics.co.ke, Subject: Payment Instructions - Booking #39
+[17-Oct-2025 08:31:49 UTC] INSTANT email sent successfully to: floseiche1@gmail.com, Subject: Payment Instructions - Booking #40
+[17-Oct-2025 08:39:18 UTC] INSTANT email sent successfully to: info@test.nnjorganics.co.ke, Subject: Booking Rejected - DriveNow
+[10-Nov-2025 15:54:23 UTC] INSTANT email sent successfully to: wafulaezekiel@gmail.com, Subject: Payment Instructions - Booking #41
+[15-Nov-2025 13:31:29 UTC] INSTANT email sent successfully to: thomaslehmann.tl@web.de, Subject: Payment Instructions - Booking #42
+[15-Nov-2025 13:32:57 UTC] INSTANT email sent successfully to: thomaslehmann.tl@web.de, Subject: Payment Instructions - Booking #42
+[15-Nov-2025 13:32:57 UTC] Email sent successfully after redirect for booking #42
+[16-Nov-2025 04:53:15 UTC] INSTANT email sent successfully to: omambiaronald@gmail.com, Subject: Payment Instructions - Booking #43
+[22-Nov-2025 05:36:29 UTC] INSTANT email sent successfully to: nick.mbugua15@gmail.com, Subject: Payment Instructions - Booking #44
+[26-Nov-2025 21:10:07 UTC] INSTANT email sent successfully to: cezary.bolek@uni.lodz.pl, Subject: Payment Instructions - Booking #45
+[26-Nov-2025 21:20:31 UTC] INSTANT email sent successfully to: cezary.bolek@uni.lodz.pl, Subject: Payment Instructions - Booking #45
+[27-Nov-2025 16:51:45 UTC] INSTANT email sent successfully to: khizer880@gmail.com, Subject: Payment Instructions - Booking #46
+[04-Dec-2025 08:01:49 UTC] INSTANT email sent successfully to: beautycottagelangata@gmail.com, Subject: Payment Instructions - Booking #47
+[23-Dec-2025 17:52:21 UTC] INSTANT email sent successfully to: wiktoriak2902@gmail.com, Subject: Payment Instructions - Booking #48
+[23-Dec-2025 17:52:21 UTC] Email sent successfully after redirect for booking #48
+[26-Dec-2025 15:36:18 UTC] INSTANT email sent successfully to: policeman0878@yandex.ru, Subject: Payment Instructions - Booking #49
+[26-Dec-2025 17:56:42 UTC] INSTANT email sent successfully to: david_yiminyim@hotmail.com, Subject: Payment Instructions - Booking #50
+[26-Dec-2025 18:53:21 UTC] INSTANT email sent successfully to: vilneffsmith@gmail.com, Subject: Booking Rejected - DriveNow
+[28-Dec-2025 16:47:24 UTC] INSTANT email sent successfully to: david_yiminyim@hotmail.com, Subject: Payment Instructions - Booking #51
+[30-Dec-2025 15:48:17 UTC] INSTANT email sent successfully to: gmriungu@gmail.com, Subject: Payment Instructions - Booking #52
+[05-Jan-2026 08:48:48 UTC] INSTANT email sent successfully to: yuseframelize@gmail.com, Subject: Payment Instructions - Booking #53
+[15-Jan-2026 09:42:53 UTC] INSTANT email sent successfully to: Amsodha64@gmail.com, Subject: Payment Instructions - Booking #54
+[15-Jan-2026 09:42:53 UTC] Email sent successfully after redirect for booking #54
+[27-Jan-2026 10:38:47 UTC] INSTANT email sent successfully to: Alamoody92@gmail.com, Subject: Payment Instructions - Booking #55
+[07-Feb-2026 03:07:16 UTC] INSTANT email sent successfully to: josephgari70@gmail.com, Subject: Payment Instructions - Booking #56
+[07-Feb-2026 03:07:16 UTC] Email sent successfully after redirect for booking #56
+[07-Feb-2026 03:07:32 UTC] INSTANT email sent successfully to: josephgari70@gmail.com, Subject: Payment Instructions - Booking #56
+[07-Feb-2026 03:07:32 UTC] Email sent successfully after redirect for booking #56
+[22-Feb-2026 16:44:34 UTC] INSTANT email sent successfully to: henri.ader@hotmail.com, Subject: Payment Instructions - Booking #57
+[22-Feb-2026 16:44:34 UTC] Email sent successfully after redirect for booking #57
+[23-Feb-2026 18:16:04 UTC] INSTANT email sent successfully to: kaido.vildersen@gmail.com, Subject: Payment Instructions - Booking #58
+[08-Mar-2026 06:21:19 UTC] INSTANT email sent successfully to: kongatpan@gmail.con, Subject: Booking Rejected - DriveNow

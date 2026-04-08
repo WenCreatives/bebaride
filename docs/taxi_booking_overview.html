@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DriveNow – Taxi Booking Overview</title>
+  <style>
+    :root {
+      --primary: #1570ef;
+      --text: #101828;
+      --muted: #475467;
+      --border: #e5e7eb;
+    }
+    * { box-sizing: border-box; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      color: var(--text);
+      margin: 0;
+    }
+    .wrap { max-width: 900px; margin: 0 auto; padding: 32px 28px; }
+    header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 24px; }
+    header .title { font-size: 28px; font-weight: 700; }
+    header .badge { color: white; background: var(--primary); padding: 6px 10px; border-radius: 8px; font-size: 12px; letter-spacing: .4px; }
+    h2 { font-size: 20px; margin: 24px 0 8px; }
+    p { color: var(--muted); margin: 0 0 12px; }
+    ul { margin: 8px 0 16px 18px; }
+    li { margin: 6px 0; }
+    .card { border: 1px solid var(--border); border-radius: 12px; padding: 18px; margin: 16px 0; }
+    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .note { background: #f8fafc; border: 1px solid var(--border); border-radius: 10px; padding: 12px 14px; color: var(--muted); }
+    footer { margin-top: 28px; padding-top: 16px; border-top: 1px solid var(--border); font-size: 12px; color: var(--muted); }
+    @media print {
+      .wrap { padding: 20px; }
+      a { color: black; text-decoration: none; }
+    }
+  </style>
+  <meta name="pdf:producer" content="DriveNow" />
+  <meta name="pdf:subject" content="Taxi Booking Flow Overview" />
+  <meta name="pdf:keywords" content="DriveNow, Taxi Booking, Overview" />
+  <meta name="pdf:author" content="DriveNow" />
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="title">DriveNow – Taxi Booking Overview</div>
+    
+    </header>
+
+    <div class="card">
+      <h2>1. Trip Details</h2>
+      <p>Users enter their pickup and drop‑off locations. The form supports autocomplete and a “use current location” option.</p>
+      <ul>
+        <li>Locations are validated and pinned on the map.</li>
+        <li>Optional: users click <strong>SEE PRICES</strong> to calculate route and show vehicle options.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h2>2. Pricing & Vehicle Selection</h2>
+      <p>When <strong>SEE PRICES</strong> is clicked, we request a route and compute:</p>
+      <ul>
+        <li><strong>Distance (km)</strong> and <strong>Duration (minutes)</strong></li>
+        <li>Vehicle‑specific pricing based on base fare + per‑km rate</li>
+      </ul>
+      <p>Users select a vehicle to enable booking. The layout is responsive for mobile and desktop.</p>
+    </div>
+
+    <div class="card">
+      <h2>3. Finish Booking (Modal)</h2>
+      <div class="grid">
+        <div>
+          <p><strong>Collected:</strong></p>
+          <ul>
+            <li>Full Name</li>
+            <li>Email & Phone</li>
+            <li>Ride Date & Pick‑up Time</li>
+          </ul>
+        </div>
+        <div>
+          <p><strong>Mobile UX:</strong></p>
+          <ul>
+            <li>48px inputs & buttons for easier tapping</li>
+            <li>Improved spacing between list and map</li>
+            <li>Modal works smoothly on small screens</li>
+          </ul>
+        </div>
+      </div>
+      <div class="note">Users can book immediately even without viewing prices. If distance/duration are not present, the system applies sensible defaults and still confirms the booking.</div>
+    </div>
+
+    <div class="card">
+      <h2>4. Server Processing</h2>
+      <ul>
+        <li>Validates required fields and coordinates.</li>
+        <li>If distance/duration/total are missing, computes defaults:
+          <ul>
+            <li>Distance: 10 km</li>
+            <li>Duration: 30 minutes</li>
+            <li>Total: <em>base fare</em> + (<em>per‑km</em> × distance)</li>
+          </ul>
+        </li>
+        <li>Saved into <code>taxi_bookings</code> database table.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h2>5. Email Notifications</h2>
+      <ul>
+        <li><strong>Customer</strong>: Professional HTML confirmation (brand‑consistent).</li>
+        <li><strong>Admin</strong>: Notification email.
+          <ul>
+            <li>Async queue is used when allowed by the server.</li>
+            <li>If the server disables <code>exec()</code>, we automatically fall back to synchronous sending so bookings never fail.</li>
+          </ul>
+        </li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h2>6. Confirmation Page</h2>
+      <p>After successful submission, users see a friendly summary with booking ID, trip details, and total.</p>
+    </div>
+
+    <div class="card">
+      <h2>7. Performance & UX</h2>
+      <ul>
+        <li>Fast hero image loading (optimized & preloaded) with subtle background motion.</li>
+        <li>On‑load/on‑scroll reveals for a premium feel; respects <em>prefers‑reduced‑motion</em>.</li>
+        <li>Touch‑friendly design across the flow.</li>
+      </ul>
+    </div>
+
+   
+  </div>
+</body>
+</html>
+

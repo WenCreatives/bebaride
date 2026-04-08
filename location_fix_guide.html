@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Fix Location Permission</title>
+    <style>
+        body { font-family: Arial; padding: 20px; max-width: 800px; }
+        .browser { margin: 20px 0; padding: 15px; border: 1px solid #ddd; border-radius: 8px; }
+        .chrome { border-left: 4px solid #4285f4; }
+        .safari { border-left: 4px solid #007aff; }
+        .firefox { border-left: 4px solid #ff7139; }
+        .step { margin: 10px 0; padding: 10px; background: #f8f9fa; border-radius: 5px; }
+        .important { background: #fff3cd; border: 1px solid #ffeaa7; }
+    </style>
+</head>
+<body>
+    <h1>🔧 Fix Location Permission Error</h1>
+    
+    <div class="important">
+        <h3>⚠️ Your Issue: "Position Unavailable" (Error 2)</h3>
+        <p>This means your browser can't access your location. Follow the steps below for your browser:</p>
+    </div>
+    
+    <div class="browser chrome">
+        <h2>🌐 Google Chrome</h2>
+        <div class="step">
+            <strong>Step 1:</strong> Click the lock icon (🔒) in the address bar
+        </div>
+        <div class="step">
+            <strong>Step 2:</strong> Click "Site settings" or "Permissions"
+        </div>
+        <div class="step">
+            <strong>Step 3:</strong> Find "Location" and change to "Allow"
+        </div>
+        <div class="step">
+            <strong>Step 4:</strong> Refresh the page and try again
+        </div>
+    </div>
+    
+    <div class="browser safari">
+        <h2>🍎 Safari</h2>
+        <div class="step">
+            <strong>Step 1:</strong> Safari → Preferences → Websites
+        </div>
+        <div class="step">
+            <strong>Step 2:</strong> Click "Location" in the left sidebar
+        </div>
+        <div class="step">
+            <strong>Step 3:</strong> Find "localhost" and change to "Allow"
+        </div>
+        <div class="step">
+            <strong>Step 4:</strong> Refresh the page and try again
+        </div>
+    </div>
+    
+    <div class="browser firefox">
+        <h2>🦊 Firefox</h2>
+        <div class="step">
+            <strong>Step 1:</strong> Click the location icon in the address bar
+        </div>
+        <div class="step">
+            <strong>Step 2:</strong> Select "Allow" for location access
+        </div>
+        <div class="step">
+            <strong>Step 3:</strong> Refresh the page and try again
+        </div>
+    </div>
+    
+    <div class="important">
+        <h3>🚀 Alternative Solutions:</h3>
+        <ul>
+            <li><strong>Try a different browser</strong> (Chrome usually works best)</li>
+            <li><strong>Move near a window</strong> or go outside for better GPS signal</li>
+            <li><strong>Use manual location</strong> - Click "Set Manual Location" on the taxi booking page</li>
+            <li><strong>Check if GPS is enabled</strong> on your device</li>
+        </ul>
+    </div>
+    
+    <div style="margin-top: 30px; padding: 15px; background: #d1ecf1; border-radius: 8px;">
+        <h3>✅ Quick Test:</h3>
+        <p>After fixing permissions, go back to: <a href="https://localhost/DriveNow/simple_geolocation_test.php" target="_blank">https://localhost/DriveNow/simple_geolocation_test.php</a></p>
+        <p>Click "Simple Test" - it should work now!</p>
+    </div>
+</body>
+</html> 

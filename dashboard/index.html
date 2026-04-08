@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bebaride Admin — Fleet Dashboard</title>
+  <meta name="description" content="Bebaride fleet management admin dashboard — manage drivers, track revenue, and monitor live rides.">
+  <link rel="stylesheet" href="style.css">
+  <link href="https://cdn.jsdelivr.net/npm/remixicon@4.1.0/fonts/remixicon.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://api.mapbox.com/mapbox-gl-js/v3.1.2/mapbox-gl.css">
+  <script src="https://api.mapbox.com/mapbox-gl-js/v3.1.2/mapbox-gl.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+</head>
+<body>
+  <div class="app-layout">
+
+    <!-- ═══ SIDEBAR ═══════════════════════════════════════════════════════════ -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-brand">
+        <div class="brand-icon">B</div>
+        <h1>Beba<span>ride</span></h1>
+      </div>
+
+      <nav class="sidebar-nav">
+        <div class="nav-section-label">Main</div>
+        <a class="nav-item active" data-page="overview" onclick="navigate('overview')">
+          <span class="nav-icon"><i class="ri-dashboard-3-line"></i></span>
+          Overview
+        </a>
+        <a class="nav-item" data-page="map" onclick="navigate('map')">
+          <span class="nav-icon"><i class="ri-map-pin-line"></i></span>
+          Live Map
+          <span class="nav-badge" id="nav-online-count">0</span>
+        </a>
+
+        <div class="nav-section-label">Management</div>
+        <a class="nav-item" data-page="drivers" onclick="navigate('drivers')">
+          <span class="nav-icon"><i class="ri-steering-2-line"></i></span>
+          Drivers
+        </a>
+        <a class="nav-item" data-page="bookings" onclick="navigate('bookings')">
+          <span class="nav-icon"><i class="ri-taxi-line"></i></span>
+          Bookings
+        </a>
+
+        <div class="nav-section-label">Finance</div>
+        <a class="nav-item" data-page="revenue" onclick="navigate('revenue')">
+          <span class="nav-icon"><i class="ri-money-dollar-circle-line"></i></span>
+          Revenue
+        </a>
+      </nav>
+
+      <div class="sidebar-footer">
+        Bebaride Fleet Admin v1.0
+      </div>
+    </aside>
+
+    <div class="sidebar-overlay" id="sidebarOverlay" onclick="toggleSidebar()"></div>
+
+    <!-- ═══ MAIN ══════════════════════════════════════════════════════════════ -->
+    <main class="main-content">
+
+      <!-- Header -->
+      <header class="top-header">
+        <div style="display:flex;align-items:center;gap:14px;">
+          <button class="hamburger" onclick="toggleSidebar()">
+            <i class="ri-menu-line"></i>
+          </button>
+          <span class="page-title" id="pageTitle">Overview</span>
+        </div>
+        <div class="header-right">
+          <div class="header-badge">
+            <span class="dot dot-green"></span>
+            <span id="headerOnline">0 online</span>
+          </div>
+          <div class="header-badge">
+            <span class="dot dot-yellow"></span>
+            <span id="headerTrips">0 active</span>
+          </div>
+        </div>
+      </header>
+
+      <div class="page-content">
+
+        <!-- ═══ OVERVIEW PAGE ═══════════════════════════════════════════════ -->
+        <section class="page-section active" id="page-overview">
+          <div class="stats-grid" id="statsGrid">
+            <!-- Filled by JS -->
+          </div>
+
+          <div class="grid-2">
+            <div class="panel">
+              <div class="panel-header">
+                <span class="panel-title"><i class="ri-line-chart-line" style="margin-right:6px;color:var(--accent-blue)"></i> Revenue (30 days)</span>
+              </div>
+              <div class="panel-body">
+                <div class="chart-container"><canvas id="revenueChart"></canvas></div>
+              </div>
+            </div>
+            <div class="panel">
+              <div class="panel-header">
+                <span class="panel-title"><i class="ri-pie-chart-line" style="margin-right:6px;color:var(--accent-green)"></i> Payment Split</span>
+              </div>
+              <div class="panel-body">
+                <div class="chart-container"><canvas id="paymentChart"></canvas></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-header">
+              <span class="panel-title"><i class="ri-history-line" style="margin-right:6px;color:var(--accent-yellow)"></i> Recent Bookings</span>
+              <button class="btn btn-sm" onclick="navigate('bookings')">View All</button>
+            </div>
+            <div class="panel-body" style="padding:0;">
+              <table class="data-table" id="recentBookingsTable">
+                <thead>
+                  <tr>
+                    <th>Ref</th><th>Passenger</th><th>Route</th><th>Driver</th><th>Status</th><th>Amount</th><th>Time</th>
+                  </tr>
+                </thead>
+                <tbody id="recentBookingsBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- ═══ LIVE MAP PAGE ═══════════════════════════════════════════════ -->
+        <section class="page-section" id="page-map">
+          <div class="panel">
+            <div class="panel-header">
+              <span class="panel-title"><i class="ri-map-pin-line" style="margin-right:6px;color:var(--accent-blue)"></i> Live Driver Locations</span>
+              <button class="btn btn-sm btn-primary" onclick="refreshMap()">
+                <i class="ri-refresh-line"></i> Refresh
+              </button>
+            </div>
+            <div class="panel-body" style="padding:12px;">
+              <div id="live-map"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ═══ DRIVERS PAGE ════════════════════════════════════════════════ -->
+        <section class="page-section" id="page-drivers">
+          <div class="panel">
+            <div class="panel-header">
+              <span class="panel-title"><i class="ri-steering-2-line" style="margin-right:6px;color:var(--accent-green)"></i> Driver Management</span>
+              <div class="filter-bar">
+                <div class="search-wrap">
+                  <i class="ri-search-line search-icon"></i>
+                  <input type="text" class="search-input" id="driverSearch" placeholder="Search name, phone, plate…" oninput="loadDrivers()">
+                </div>
+                <select class="filter-select" id="driverStatusFilter" onchange="loadDrivers()">
+                  <option value="">All Statuses</option>
+                  <option value="online">Online</option>
+                  <option value="on_trip">On Trip</option>
+                  <option value="offline">Offline</option>
+                  <option value="suspended">Suspended</option>
+                </select>
+              </div>
+            </div>
+            <div class="panel-body" style="padding:0;">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Driver</th><th>Phone</th><th>Vehicle</th><th>Rating</th><th>Rides</th><th>Earnings</th><th>Status</th><th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="driversBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- ═══ BOOKINGS PAGE ═══════════════════════════════════════════════ -->
+        <section class="page-section" id="page-bookings">
+          <div class="panel">
+            <div class="panel-header">
+              <span class="panel-title"><i class="ri-taxi-line" style="margin-right:6px;color:var(--accent-yellow)"></i> All Bookings</span>
+              <div class="filter-bar">
+                <div class="search-wrap">
+                  <i class="ri-search-line search-icon"></i>
+                  <input type="text" class="search-input" id="bookingSearch" placeholder="Search passenger, route…" oninput="loadBookings()">
+                </div>
+                <select class="filter-select" id="bookingStatusFilter" onchange="loadBookings()">
+                  <option value="">All</option>
+                  <option value="pending">Pending</option>
+                  <option value="accepted">Accepted</option>
+                  <option value="driver_arriving">Driver En Route</option>
+                  <option value="ride_started">In Progress</option>
+                  <option value="completed">Completed</option>
+                  <option value="cancelled">Cancelled</option>
+                </select>
+              </div>
+            </div>
+            <div class="panel-body" style="padding:0;">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>ID</th><th>Passenger</th><th>Pickup</th><th>Drop-off</th><th>Driver</th><th>Status</th><th>Payment</th><th>Amount</th><th>Date</th>
+                  </tr>
+                </thead>
+                <tbody id="bookingsBody"></tbody>
+              </table>
+            </div>
+            <div style="padding:14px 20px;display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--border-color);">
+              <span class="text-muted" id="bookingPagination" style="font-size:0.82rem;color:var(--text-muted);"></span>
+              <div style="display:flex;gap:8px;">
+                <button class="btn btn-sm" id="prevPage" onclick="changeBookingPage(-1)">← Prev</button>
+                <button class="btn btn-sm" id="nextPage" onclick="changeBookingPage(1)">Next →</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ═══ REVENUE PAGE ════════════════════════════════════════════════ -->
+        <section class="page-section" id="page-revenue">
+          <div class="stats-grid" id="revenueStatsGrid"></div>
+
+          <div class="grid-2">
+            <div class="panel">
+              <div class="panel-header">
+                <span class="panel-title"><i class="ri-line-chart-line" style="margin-right:6px;color:var(--accent-blue)"></i> Daily Revenue</span>
+              </div>
+              <div class="panel-body">
+                <div class="chart-container"><canvas id="revenueDetailChart"></canvas></div>
+              </div>
+            </div>
+            <div class="panel">
+              <div class="panel-header">
+                <span class="panel-title"><i class="ri-funds-line" style="margin-right:6px;color:var(--accent-green)"></i> Payment Methods</span>
+              </div>
+              <div class="panel-body">
+                <div class="chart-container"><canvas id="paymentDetailChart"></canvas></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div class="panel">
+              <div class="panel-header">
+                <span class="panel-title"><i class="ri-trophy-line" style="margin-right:6px;color:var(--accent-yellow)"></i> Top Drivers</span>
+              </div>
+              <div class="panel-body" style="padding:0;">
+                <table class="data-table">
+                  <thead><tr><th>#</th><th>Driver</th><th>Rides</th><th>Rating</th><th>Revenue</th></tr></thead>
+                  <tbody id="topDriversBody"></tbody>
+                </table>
+              </div>
+            </div>
+            <div class="panel">
+              <div class="panel-header">
+                <span class="panel-title"><i class="ri-smartphone-line" style="margin-right:6px;color:var(--accent-green)"></i> M-Pesa Transactions</span>
+              </div>
+              <div class="panel-body" style="padding:0;">
+                <table class="data-table">
+                  <thead><tr><th>Receipt</th><th>Phone</th><th>Amount</th><th>Status</th><th>Date</th></tr></thead>
+                  <tbody id="mpesaBody"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </section>
+
+      </div>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

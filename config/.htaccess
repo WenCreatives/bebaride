@@ -1,0 +1,11 @@
+# Allow internal PHP includes but block direct web access
+<Files "database.php">
+    Order allow,deny
+    Deny from all
+</Files>
+
+# Block all other files
+<Files "*">
+    Order allow,deny
+    Deny from all
+</Files> 

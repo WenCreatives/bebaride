@@ -1,0 +1,10 @@
+vendor/
+uploads/
+composer.phar
+*.log
+.env
+.DS_Store
+node_modules/
+.idea/
+*.bak
+*.swp 
